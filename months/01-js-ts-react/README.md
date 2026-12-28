@@ -50,9 +50,9 @@ Sessions 1–4 are Mon–Thu (1.5 hrs). Session 5 is Saturday (3 hrs). Session 6
 
 | Session | Focus | Output |
 |---|---|---|
-| Mon | Setup: Node LTS, Git, editor. JS basics: `let`/`const`, types, functions, arrow functions, comparing with Dart | `notes/01-js-basics.md` |
+| Mon | Setup: Node LTS, Git, editor. JS basics: `let`/`const`, types, functions, arrow functions, comparing with Dart | [Lesson 1](lessons/01-js-for-dart-devs.md) + `exercises/js/01-basics/` |
 | Tue | Arrays and objects, `map`/`filter`/`reduce`, destructuring, spread/rest | 5 small exercises in `exercises/js/` |
-| Wed | Scope, closures, `this`, ES modules (`import`/`export`) | `notes/02-closures-modules.md` |
+| Wed | Scope, closures, `this`, ES modules (`import`/`export`) | Lesson + exercises |
 | Thu | Event loop, promises, `async`/`await`, `fetch`, error handling | Script that fetches and transforms data from a public API |
 | Fri | Rest (New Year) | — |
 | Sat | Practice: 10 exercises mixing everything from this week | `exercises/js/` |
@@ -62,7 +62,7 @@ Sessions 1–4 are Mon–Thu (1.5 hrs). Session 5 is Saturday (3 hrs). Session 6
 
 | Session | Focus | Output |
 |---|---|---|
-| Mon | TS: primitive types, interfaces vs `type`, unions, literal types, narrowing | `notes/03-typescript.md` |
+| Mon | TS: primitive types, interfaces vs `type`, unions, literal types, narrowing | Lesson + exercises |
 | Tue | TS: generics, utility types (`Partial`, `Pick`, `Record`), typing async functions, `tsconfig` strict mode | Typed utility functions |
 | Wed | Convert Week 1 exercises to TypeScript; fix every type error without `any` | `exercises/ts/` |
 | Thu | React with Vite + TS: components, JSX, props. Read "Thinking in React" on react.dev | Static component tree |
@@ -102,7 +102,7 @@ Sessions 1–4 are Mon–Thu (1.5 hrs). Session 5 is Saturday (3 hrs). Session 6
 
 ## End-of-month checklist
 
-- [ ] Can explain closures, the event loop and `async`/`await` without notes
+- [ ] Can explain closures, the event loop and `async`/`await` in your own words
 - [ ] All exercises type-check under `strict` with no `any`
 - [ ] Expense tracker deployed with a README and tests
 - [ ] Dashboard deployed with routing, real data and auth

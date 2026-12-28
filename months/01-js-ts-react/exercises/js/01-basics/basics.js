@@ -8,7 +8,12 @@
  * fullName("  Nikunj ", " A ") → "Nikunj A"
  */
 export function fullName(first, last) {
-  throw new Error("TODO: fullName");
+  const trimmedFirst = first.trim();
+  const trimmedLast = last?.trim() ?? '';
+  if (trimmedLast === '') {
+    return trimmedFirst
+  }
+  return `${trimmedFirst} ${trimmedLast}`
 }
 
 /**
@@ -17,7 +22,7 @@ export function fullName(first, last) {
  * toCelsius(0) → -17.8
  */
 export function toCelsius(f) {
-  throw new Error("TODO: toCelsius");
+  return Math.round(((f - 32) * 5 / 9) * 10) / 10;
 }
 
 /**
@@ -26,7 +31,11 @@ export function toCelsius(f) {
  * intDivide(-7, 2) → -3   (not -4)
  */
 export function intDivide(a, b) {
-  throw new Error("TODO: intDivide");
+  if (b === 0) {
+    return null
+  } else {
+    return Math.trunc(a / b)
+  }
 }
 
 /**
@@ -38,7 +47,7 @@ export function intDivide(a, b) {
  * Hint: one line with ?. and ??
  */
 export function displayName(user) {
-  throw new Error("TODO: displayName");
+  return user?.profile?.nickname ?? user?.name ?? "Anonymous"
 }
 
 /**
@@ -46,7 +55,13 @@ export function displayName(user) {
  * countTruthy([0, "0", [], null]) → 2
  */
 export function countTruthy(values) {
-  throw new Error("TODO: countTruthy");
+  let count = 0;
+  for (const value of values) {
+    if (value) {
+      count += 1
+    }
+  }
+  return count;
 }
 
 /**
@@ -57,7 +72,15 @@ export function countTruthy(values) {
  * Watch out: Number("") is 0, not NaN.
  */
 export function parseAge(input) {
-  throw new Error("TODO: parseAge");
+  const trimmed = input.trim();
+  if (trimmed === '') {
+    return null
+  }
+  const age = Number(trimmed)
+  if (!Number.isInteger(age) || age < 0 || age > 150) {
+    return null
+  }
+  return age;
 }
 
 /**
@@ -66,6 +89,8 @@ export function parseAge(input) {
  * Must also work when called with no argument at all.
  * createGreeting({ name: "Asha", greeting: "Namaste", punctuation: "." }) → "Namaste, Asha."
  */
-export function createGreeting(options) {
-  throw new Error("TODO: createGreeting");
+export function createGreeting({
+  name = "friend", greeting = "Hello", punctuation = "!"
+} = {}) {
+  return `${greeting}, ${name}${punctuation}`
 }

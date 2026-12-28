@@ -24,8 +24,7 @@ Around 12 hours a week alongside work at AV DEVS.
 
 - **60% hands-on.** At least 60% of time is building and debugging, not watching or reading.
 - **Missed a session?** Use Friday. Don't stack missed work onto the weekend and burn out.
-- **Commit at the end of every session.** Even if it's just notes.
-- **Write notes in your own words** in `months/<month>/notes/`. Copy-pasted docs aren't notes.
+- **Commit at the end of every session.** The lesson and the passing exercises are the record of the session.
 
 ## Sunday weekly review (30 min)
 

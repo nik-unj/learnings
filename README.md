@@ -36,7 +36,7 @@ A 6-month, project-driven career expansion plan, tracked as a repository.
 | [docs/job-strategy.md](docs/job-strategy.md) | Positioning, target titles, interview formats, platforms, cadence |
 | [docs/weekly-routine.md](docs/weekly-routine.md) | Weekly schedule and how to use AI coding tools (learning vs building mode) |
 | [docs/resources.md](docs/resources.md) | Learning resources per subject |
-| [months/](months/) | Detailed plan, notes and exercises for each month |
+| [months/](months/) | Detailed plan, lessons and exercises for each month |
 | [projects/](projects/) | Portfolio project code (one folder per project) |
 | [journal/](journal/) | Weekly reflections, using [journal/TEMPLATE.md](journal/TEMPLATE.md) |
 
@@ -51,8 +51,8 @@ Learnings/
 ├── months/
 │   └── 01-js-ts-react/    ← a folder per month, created when the month starts
 │       ├── README.md      ← session-by-session plan
-│       ├── notes/         ← your own notes, in your own words
-│       └── exercises/     ← small practice code
+│       ├── lessons/       ← short lessons for each session
+│       └── exercises/     ← practice code with tests
 ├── projects/              ← portfolio projects
 └── journal/               ← weekly reflections (YYYY-Www.md)
 ```

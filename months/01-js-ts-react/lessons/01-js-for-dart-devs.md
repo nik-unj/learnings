@@ -1,145 +1,158 @@
 # Lesson 1 — JavaScript basics for a Dart developer
 
-**Session:** Week 1, Monday 28 Dec · 1.5 hrs · Learning mode (no AI writing code)
+**Session:** Week 1, Monday · about 1.5 hours · write the code yourself
 
-## Session plan
+## What to do
 
-| Time | Do |
-|---|---|
-| 15 min | Setup (below) |
-| 30 min | Read the javascript.info chapters listed below, with this lesson open alongside |
-| 40 min | Exercises in `exercises/js/01-basics/`, until `npm test` is all green |
-| 5 min | Write `notes/01-js-basics.md` in your own words, then commit and push |
+1. Open a terminal and run:
+   ```
+   cd months/01-js-ts-react/exercises
+   npm run test:watch
+   ```
+   You will see failing tests. That is expected.
+2. Read this lesson.
+3. Fill in the 7 functions in `exercises/js/01-basics/basics.js` until every test passes.
+4. Commit and push.
 
-### Setup checklist
-
-- [x] Use your personal email for this repo, so commits count on your personal GitHub: `git config user.email "you@personal.com"` (run inside `Learnings/`, without `--global`)
-- [x] Create an empty **public** GitHub repo called `learnings` and push this repo to it (`git remote add origin …` then `git push -u origin main`)
-- [ ] Turn off AI autocomplete (Cursor Tab) while working on exercises: click its item in the status bar, or use Cursor Settings → Tab
-- [ ] In a terminal: `cd months/01-js-ts-react/exercises && npm test`. You should see 34 failing tests across 7 functions. That's expected. Use `npm run test:watch` while you work, so tests re-run on every save.
-
-### Reading (javascript.info, Part 1 → "JavaScript Fundamentals")
-
-Skim the parts you already know from Dart; slow down on anything marked ⚠️ below.
-
-2.4 Variables · 2.5 Data types · 2.7 Type conversions · 2.8 Basic operators · 2.9 Comparisons · 2.11 Logical operators · 2.12 Nullish coalescing `??` · 2.15 Functions · 2.16 Function expressions · 2.17 Arrow functions
+Stuck on a test? Read the error, try for a few minutes, then ask. Don't paste a full solution in until you've tried.
 
 ---
 
-## Where JavaScript differs from Dart
+## The short version
 
-### 1. Variables: `const` ≈ Dart `final`
+JavaScript looks a lot like Dart. These are the differences that matter today.
 
-| Dart | JavaScript | Notes |
-|---|---|---|
-| `final x = 1;` | `const x = 1;` | Default choice. The *binding* can't change, but objects and arrays it points to still can |
-| `var x = 1;` | `let x = 1;` | Use when you need to reassign |
-| `const x = 1;` (compile-time) | — | JS has no compile-time constants |
-| — | `var x = 1;` | ⚠️ Legacy. Function-scoped and hoisted. Never use it |
+### 1. Use `const` and `let`
 
-```js
-const user = { name: "Nikunj" };
-user.name = "Nik";     // allowed: the object is mutable
-user = {};             // TypeError: the binding is constant
-```
-
-### 2. There's only one number type ⚠️
-
-No `int` / `double`. Everything is a 64-bit float (plus `BigInt` for huge integers).
+- `const` is the default. It works like Dart's `final`.
+- `let` is for a value you will reassign. It works like Dart's `var`.
+- Don't use JavaScript's `var`.
 
 ```js
-7 / 2            // 3.5, not 3
-Math.trunc(7 / 2)   // 3  ← equivalent to Dart's 7 ~/ 2
-Math.floor(-7 / 2)  // -4 ← NOT the same as ~/ for negatives
-0.1 + 0.2        // 0.30000000000000004 (same as Dart's double)
-Number.isInteger(5.0) // true
+const name = "Nikunj";
+let count = 0;
+count = 1;
 ```
 
-### 3. Two kinds of "nothing": `null` and `undefined` ⚠️
+### 2. There is only one number type
 
-- `undefined`: a variable or property that was never set, or a missing function argument
-- `null`: explicitly "no value"
+There is no `int` and `double`. Division always keeps the decimal:
 
-`?.` and `??` work like Dart's. Use them; they handle both.
+```js
+7 / 2              // 3.5
+Math.trunc(7 / 2)  // 3   ← same as Dart's 7 ~/ 2
+```
+
+Don't use `Math.floor` for this. It is wrong for negative numbers: `Math.floor(-7 / 2)` is `-4`, but Dart's `-7 ~/ 2` is `-3`.
+
+### 3. `null` and `undefined`
+
+- `undefined` means "never set" (a missing argument or property).
+- `null` means "empty on purpose".
+
+`?.` and `??` work like they do in Dart:
 
 ```js
 user?.profile?.nickname ?? "Anonymous"
 ```
 
-### 4. Truthiness ⚠️ (Dart doesn't have this)
+Write `??` in normal code. If you put it inside backticks, it becomes plain text and stops working.
 
-Dart's `if` only accepts a `bool`. JavaScript converts anything to true or false.
+### 4. Truthy and falsy
 
-**Falsy:** `false`, `0`, `-0`, `""`, `null`, `undefined`, `NaN`. **Everything else is truthy**, including `"0"`, `"false"`, `[]` and `{}`.
+Dart's `if` only accepts `true` or `false`. JavaScript accepts any value.
 
-This is why `||` and `??` differ:
+These are treated as false: `false`, `0`, `""`, `null`, `undefined`, `NaN`.
+
+Everything else is treated as true, including `"0"`, `[]`, and `{}`.
+
+Because `0` counts as false, `||` and `??` are different:
 
 ```js
 const count = 0;
-count || 10   // 10 ← treats 0 as "missing" (usually a bug)
-count ?? 10   // 0  ← only falls back on null/undefined
+count || 10  // 10  — 0 was treated as missing
+count ?? 10  // 0   — only replaces null or undefined
 ```
 
-### 5. Always `===`, never `==` ⚠️
+Use `??` when `0` or `""` is a real value.
 
-`==` converts types before comparing: `"5" == 5` is `true`, and `0 == ""` is `true`. `===` compares without conversion, like Dart's `==` for primitives.
+### 5. Always use `===`
 
-Objects and arrays compare **by reference**: `[1] === [1]` is `false`.
+`==` converts types, so `"5" == 5` is true. `===` does not convert. Use `===`.
 
-### 6. Type conversion surprises
+### 6. Converting values
 
 ```js
-"5" + 1    // "51" (+ with a string concatenates)
-"5" - 1    // 4    (- converts to number)
-Number("42")   // 42
-Number("")     // 0   ⚠️ not NaN
-Number("abc")  // NaN
-NaN === NaN    // false. Use Number.isNaN(x)
-typeof null    // "object" (a historic bug)
-Array.isArray([])  // true; typeof [] is "object"
+"5" + 1         // "51"  (+ joins text)
+"5" - 1         // 4     (- converts to a number)
+Number("42")    // 42
+Number("")      // 0     ← empty text becomes 0, not an error
+Number("abc")   // NaN
+```
+
+`Number("")` is `0`. If a form field is blank, check for empty text before converting, or a missing age becomes `0`.
+
+To round to 1 decimal place, use a number, not `toFixed` (`toFixed` returns text):
+
+```js
+Math.round(3.14159 * 10) / 10  // 3.1
 ```
 
 ### 7. Strings
 
-Template literals use **backticks** and `${}`. There's no `$name` shorthand.
+Use backticks and `${}`:
 
 ```js
-const greeting = `Hello, ${name}!`;
-"  hi  ".trim()   // "hi"
+`Hello, ${name}!`
+"  hi  ".trim()  // "hi"
 ```
 
-### 8. Functions: no named parameters, so use object destructuring
+Call methods with `()`: `name.trim()` is the result, `name.trim` is the function itself.
 
-| Dart | JavaScript |
-|---|---|
-| `int add(int a, int b) => a + b;` | `const add = (a, b) => a + b;` |
-| `void greet({required String name, String greeting = 'Hi'})` | `function greet({ name, greeting = "Hi" } = {})` |
-| `[int b = 0]` optional positional | `function f(a, b = 0)` |
+### 8. Functions
 
-⚠️ JavaScript doesn't check argument counts. Missing arguments become `undefined`, and extra ones are silently ignored.
+Arrow functions look like Dart:
 
 ```js
-function createUser({ name, role = "member" } = {}) {
-  return `${name} (${role})`;
+const add = (a, b) => a + b;
+```
+
+JavaScript has no named parameters. Pass one object and unpack it:
+
+```js
+function greet({ name, greeting = "Hello" } = {}) {
+  return `${greeting}, ${name}`;
 }
-createUser({ name: "Nikunj" });   // "Nikunj (member)"
-createUser();                      // "undefined (member)" ← the `= {}` stops a crash
+
+greet({ name: "Nikunj" }); // "Hello, Nikunj"
+greet();                   // works because of = {}
 ```
 
-Function **declarations** (`function f() {}`) are hoisted, so you can call them before the line where they're defined. Arrow functions assigned to `const` aren't.
+Without `= {}`, calling `greet()` crashes.
 
-### 9. Semicolons
+A missing argument is `undefined`. `last.trim()` crashes if `last` was not passed. Use `last?.trim()`.
 
-Optional (automatic semicolon insertion), but pick a style and let a formatter (Prettier) enforce it. This repo uses semicolons.
+### 9. Loops and comparisons
+
+`for...of` walks the values in an array. `for...in` walks the keys (`"0"`, `"1"`, …), which is usually not what you want.
+
+```js
+for (const value of values) {
+  // value is the item
+}
+```
+
+`0 < age > 150` does **not** mean "between 0 and 150". Write two checks:
+
+```js
+age < 0 || age > 150
+```
+
+Use `||` when any one failure should reject the value. Use `&&` only when every check must pass.
 
 ---
 
-## Check yourself before writing notes
+## You're done when
 
-You're done when you can answer these without looking:
-
-1. Why does `count || 10` give the wrong result when `count` is `0`, and what's the fix?
-2. What's the JavaScript equivalent of Dart's `7 ~/ 2`, and why not `Math.floor`?
-3. What does `Number("")` return, and why is that a trap when parsing user input?
-4. How do you write a function with named, optional parameters?
-5. Which values are falsy?
+- `npm test` shows 34 passing
+- You can explain, in your own words, why `0 || 10` is `10` and why `Math.trunc` is used instead of `Math.floor`

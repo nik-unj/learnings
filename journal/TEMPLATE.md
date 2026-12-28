@@ -1,6 +1,6 @@
 # YYYY-Www (DD Mon – DD Mon)
 
-**Hours:** __ / 12 · **Sessions:** __ / 6 · **DSA solved:** __ · **Applications:** __
+**Hours:** __ / 12 · **Sessions:** __ / 6 · **Interview prep:** DSA __ problems / AI-assisted build __ · **Applications:** __
 
 ## What I built / learned
 

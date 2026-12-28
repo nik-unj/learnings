@@ -10,12 +10,19 @@ Around 12 hours a week alongside work at AV DEVS.
 | Thursday | 4 | Build project features | 1.5 hrs |
 | Friday | — | Rest / catch-up on a missed session | Flexible |
 | Saturday | 5 | Project development | 3 hrs |
-| Sunday | 6 | Project (~1.5 h) + DSA / interview prep (~1 h) + weekly review (~30 min) | 3 hrs |
+| Sunday | 6 | Project (~1.5 h) + interview prep (~1 h) + weekly review (~30 min) | 3 hrs |
 | **Total** | | | **12 hrs** |
+
+## Sunday interview-prep hour
+
+- **Month 1:** DSA (arrays, hash maps, strings, two pointers; easy level).
+- **From Month 2, alternate weeks:**
+  - **DSA week:** 2–3 easy/medium problems by pattern ([NeetCode roadmap](https://neetcode.io/roadmap)).
+  - **AI-assisted build week:** 45-minute timed task with your coding agent (e.g. "add pagination + search to this API"), screen-recorded while you narrate. Then watch 5 minutes of it back: did you plan first? Did you verify the output? Could a stranger follow your reasoning?
 
 ## Rules
 
-- **60% hands-on.** At least 60% of time is writing and debugging code yourself, not watching or reading.
+- **60% hands-on.** At least 60% of time is building and debugging, not watching or reading.
 - **Missed a session?** Use Friday. Don't stack missed work onto the weekend and burn out.
 - **Commit at the end of every session.** Even if it's just notes.
 - **Write notes in your own words** in `months/<month>/notes/`. Copy-pasted docs aren't notes.
@@ -26,15 +33,20 @@ Around 12 hours a week alongside work at AV DEVS.
 2. Write `journal/YYYY-Www.md` from the [template](../journal/TEMPLATE.md).
 3. Check next week's plan in the month README and adjust it if you're ahead or behind.
 
-## Using AI tools (Cursor etc.) while learning
+## Using AI coding tools
 
-Employers expect AI-assisted development, but they hire people who can review, architect and take responsibility for working software.
+Companies now expect you to work *with* coding agents, and many interviews test exactly that. The goal is to be fast with AI *and* able to own the result. Two modes:
 
-- Write the initial architecture and first version yourself.
-- Ask AI to explain unfamiliar code before accepting it.
-- Ask AI to review your implementation, not write it.
-- Use it to generate test cases, then investigate the failures yourself.
-- Debug for at least 15–20 minutes before asking AI for the answer.
-- Understand every important line you commit.
+**Learning mode** (fundamentals exercises, mainly Month 1 and the first week of each new language):
+- Autocomplete and agents off. Type it yourself; struggle a bit, because that's where the learning happens.
+- Use chat only to *explain* concepts or errors, not to write the solution.
+- Debug for 15–20 minutes before asking for the answer.
 
-During Months 1–2 (fundamentals), keep autocomplete and agent features off for exercises. Turn them back on for project work once the concept clicks.
+**Building mode** (projects, from Month 1 Week 4 onwards):
+1. **Plan first.** Write the approach and the files you expect to change, or have the agent draft a plan and edit it yourself.
+2. **Generate in small steps.** One feature or one file at a time, not a whole app in one prompt.
+3. **Review the diff** like a code reviewer. Anything you can't explain, ask about or rewrite.
+4. **Verify.** Run it, write or generate tests, check edge cases. AI output is a draft until verified.
+5. **Record it.** Note in the project README where AI helped and how you checked its work. Interviewers ask about this.
+
+Also learn your tools properly: project rules/instructions files, MCP servers (you'll build one in Month 5), and the Dart/Flutter MCP server for Flutter work.

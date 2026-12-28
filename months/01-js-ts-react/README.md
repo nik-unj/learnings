@@ -17,10 +17,12 @@ By the end of this month you should be able to:
 
 | # | Deliverable | Due | Folder |
 |---|---|---|---|
-| 1 | **Expense tracker:** React + TypeScript, add, edit, delete, filter, persisted to localStorage, no backend | Sat 16 Jan | `exercises/expense-tracker/` |
-| 2 | **Responsive dashboard:** routing, real API data, loading/error states, login via Supabase Auth, deployed | Sun 24 Jan | `exercises/dashboard/` |
+| 1 | **Expense tracker:** React + TypeScript, add, edit, delete, filter, persisted to localStorage, no backend. Built in **learning mode** (no AI writing code) | Sat 16 Jan | `exercises/expense-tracker/` |
+| 2 | **Responsive dashboard:** routing, real API data, loading/error states, login via Supabase Auth, deployed. Built in **building mode** (with a coding agent: plan → review → verify) | Sun 24 Jan | `exercises/dashboard/` |
 
-Dashboard API, pick one in Week 4: GitHub REST API (repos/languages stats), a finance API, or reuse the expense data model with Supabase as the store.
+Dashboard API, pick one in Week 4: GitHub REST API (repos/languages stats) is the best fit, because it's a dev audience and good practice for Pulseboard's dashboards next month.
+
+The two modes are explained in [weekly-routine.md](../../docs/weekly-routine.md#using-ai-coding-tools). Building the first deliverable by hand and the second with an agent shows you the difference, and gives you the habits interviewers now look for.
 
 ## Flutter → React concept map
 
@@ -82,11 +84,11 @@ Sessions 1–4 are Mon–Thu (1.5 hrs). Session 5 is Saturday (3 hrs). Session 6
 
 | Session | Focus | Output |
 |---|---|---|
-| Mon | React Router: routes, nested layouts, URL params. Pick the dashboard API, sketch the screens | Routed skeleton |
+| Mon | Switch to building mode: write a short plan (`PLAN.md`: screens, routes, data) before prompting any agent. React Router: routes, nested layouts, URL params | Plan + routed skeleton |
 | Tue | Data fetching with TanStack Query: loading, error and empty states | Real data on screen |
 | Wed | Supabase Auth: sign up, login, logout, protected routes | Auth works |
 | Thu | Reusable components (cards, tables), one chart (Recharts) | Dashboard views |
-| Sat | Responsive polish, README, deploy | ✅ **Deliverable 2** |
+| Sat | Responsive polish, deploy. README including a "How I used AI" section: what the agent wrote, what you changed, how you verified it | ✅ **Deliverable 2** |
 | Sun | **Month 1 retrospective**, update [PROGRESS.md](../../PROGRESS.md), draft the Month 2 folder. DSA: review the week's problems | `journal/2027-W03.md` |
 
 ## Resources for this month
@@ -106,4 +108,5 @@ Sessions 1–4 are Mon–Thu (1.5 hrs). Session 5 is Saturday (3 hrs). Session 6
 - [ ] Dashboard deployed with routing, real data and auth
 - [ ] At least 20 commits this month across sessions
 - [ ] 4 journal entries written
-- [ ] Month 2 plan drafted in `months/02-nextjs-backend/README.md`
+- [ ] Can explain every line of the agent-built dashboard
+- [ ] Month 2 plan (Pulseboard v1) drafted in `months/02-nextjs-pulseboard/README.md`

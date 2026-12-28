@@ -1,0 +1,9 @@
+{
+  "name": "month-01-exercises",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "test:watch": "node --test --watch"
+  }
+}

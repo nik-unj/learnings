@@ -1,0 +1,17 @@
+{
+  // Learning mode: Cursor Tab off for this repo only. Remove languages from this list when switching to building mode.
+  // Overrides (doesn't merge with) the user-level list, so it repeats the user defaults: markdown, plaintext, scminput.
+  "cursor.cpp.disabledLanguages": [
+    "javascript",
+    "typescript",
+    "javascriptreact",
+    "typescriptreact",
+    "json",
+    "jsonc",
+    "html",
+    "css",
+    "markdown",
+    "plaintext",
+    "scminput"
+  ]
+}

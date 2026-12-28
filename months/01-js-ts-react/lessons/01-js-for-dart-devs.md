@@ -13,8 +13,8 @@
 
 ### Setup checklist
 
-- [ ] Use your personal email for this repo, so commits count on your personal GitHub: `git config user.email "you@personal.com"` (run inside `Learnings/`, without `--global`)
-- [ ] Create an empty **public** GitHub repo called `learnings` and push this repo to it (`git remote add origin …` then `git push -u origin main`)
+- [x] Use your personal email for this repo, so commits count on your personal GitHub: `git config user.email "you@personal.com"` (run inside `Learnings/`, without `--global`)
+- [x] Create an empty **public** GitHub repo called `learnings` and push this repo to it (`git remote add origin …` then `git push -u origin main`)
 - [ ] Turn off AI autocomplete (Cursor Tab) while working on exercises: click its item in the status bar, or use Cursor Settings → Tab
 - [ ] In a terminal: `cd months/01-js-ts-react/exercises && npm test`. You should see 34 failing tests across 7 functions. That's expected. Use `npm run test:watch` while you work, so tests re-run on every save.
 

@@ -7,7 +7,11 @@
  * Use setTimeout.
  */
 export function wait(ms, value) {
-  throw new Error("TODO: wait");
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(value);
+    }, ms);
+  });
 }
 
 /**
@@ -15,7 +19,11 @@ export function wait(ms, value) {
  * If the response is not ok, throw an Error with message "Request failed: <status>".
  */
 export async function loadJson(url) {
-  throw new Error("TODO: loadJson");
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Request failed: ${response.status}`);
+  }
+  return response.json();
 }
 
 /**
@@ -23,7 +31,7 @@ export async function loadJson(url) {
  * Return an array of names.
  */
 export function namesFromUsers(users) {
-  throw new Error("TODO: namesFromUsers");
+  return users.map((user) => user.name);
 }
 
 /**
@@ -32,7 +40,9 @@ export function namesFromUsers(users) {
  * Use loadJson and namesFromUsers.
  */
 export async function loadUserNames() {
-  throw new Error("TODO: loadUserNames");
+  let response = await loadJson('https://jsonplaceholder.typicode.com/users')
+  let names = namesFromUsers(response)
+  return names
 }
 
 /**
@@ -41,5 +51,9 @@ export async function loadUserNames() {
  * If it throws, return null.
  */
 export async function loadJsonOrNull(url) {
-  throw new Error("TODO: loadJsonOrNull");
+  try {
+    return await loadJson(url)
+  } catch {
+    return null;
+  }
 }

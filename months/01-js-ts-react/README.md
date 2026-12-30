@@ -50,9 +50,9 @@ Sessions 1–4 are Mon–Thu (1.5 hrs). Session 5 is Saturday (3 hrs). Session 6
 
 | Session | Focus | Output |
 |---|---|---|
-| Mon | Setup: Node LTS, Git, editor. JS basics: `let`/`const`, types, functions, arrow functions, comparing with Dart | [Lesson 1](lessons/01-js-for-dart-devs.md) + `exercises/js/01-basics/` |
-| Tue | Arrays and objects, `map`/`filter`/`reduce`, destructuring, spread/rest | 5 small exercises in `exercises/js/` |
-| Wed | Scope, closures, `this`, ES modules (`import`/`export`) | Lesson + exercises |
+| Mon | Setup: Node LTS, Git, editor. JS basics: `let`/`const`, types, functions, arrow functions, comparing with Dart | ✅ [Lesson 1](lessons/01-js-for-dart-devs.md) + `exercises/js/01-basics/` |
+| Tue | Arrays and objects, `map`/`filter`/`reduce`, destructuring, spread/rest | ✅ [Lesson 2](lessons/02-arrays-objects.md) + `exercises/js/02-arrays-objects/` |
+| Wed | Scope, closures, `this`, ES modules (`import`/`export`) | [Lesson 3](lessons/03-scope-closures-modules.md) + `exercises/js/03-scope-closures/` |
 | Thu | Event loop, promises, `async`/`await`, `fetch`, error handling | Script that fetches and transforms data from a public API |
 | Fri | Rest (New Year) | — |
 | Sat | Practice: 10 exercises mixing everything from this week | `exercises/js/` |
